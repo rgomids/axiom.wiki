@@ -1,0 +1,1 @@
+![Axiom Logo](https://github.com/rgomids/axiom/blob/5ad602c2327b6a6380d7fc43effc3d44858667f1/docs/assets/axiom-logo-white.png)
