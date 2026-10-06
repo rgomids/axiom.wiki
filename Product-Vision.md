@@ -1,60 +1,73 @@
-# Visão do produto
+# Product vision
 
-> **Axiom** é uma plataforma local-first para governar o desenvolvimento de software assistido por agentes de IA, conectando intenção, especificações, decisões, execução, evidências e entrega.
+> **Axiom** is a local-first platform for governing AI-assisted software development, connecting intent, specifications, decisions, execution, evidence and delivery.
 
-## Visão
-Tornar o desenvolvimento assistido por IA previsível, rastreável e governável, sem prender o produto a um modelo, runtime, provider ou ferramenta externa específica.
+## Vision
 
-## Problema
-Agentes de código aumentam a capacidade de execução, mas frequentemente fragmentam contexto, regras de negócio, decisões técnicas, tarefas, evidências e documentação. Em produtos com múltiplos repositórios, essa fragmentação dificulta coordenação, auditoria e evolução coerente.
+Make AI-assisted development predictable, traceable and governable, without tying the product to a specific model, runtime, provider or external tool.
 
-## Usuários-alvo
-- Desenvolvedores e tech leads que utilizam agentes de IA no ciclo de desenvolvimento.
-- Projetos com um ou mais repositórios e conhecimento distribuído.
-- Times que precisam preservar decisões, contexto e evidências além das conversas com modelos.
+## Problem
 
-## Proposta de valor
-O Axiom define domínio, políticas, contratos e lifecycle. **Lingo** é o control plane local executável que aplica ou coordena esses contratos. Juntos, eles devem:
-- organizar Projects independentes de Repository;
-- orientar mudanças por Specification e decisões versionadas;
-- selecionar contexto relevante por atividade;
-- coordenar execução com agentes conforme risco e autoridade;
-- produzir Evidence durável;
-- reconciliar código, documentação e estado após cada mudança.
+Coding agents increase execution capacity but often fragment context, business rules, technical decisions, tasks, evidence and documentation. In products spanning multiple repositories, this fragmentation makes coordination, auditing and coherent evolution harder.
 
-## Princípios do produto
-1. **Axiom não é Lingo; Project não é Repository.**
-2. **Role não é Model; Execution não é Agent.**
-3. **Provider não é Transport; Integration não é MCP.**
-4. Specification orienta mudanças significativas.
-5. Contexto deve ser selecionado, não despejado integralmente.
-6. Evidence não é raw chat history.
-7. Estado operacional relevante deve sobreviver às conversas.
-8. Validações determinísticas precedem julgamento probabilístico.
-9. Autonomia e authority devem ser explícitas e proporcionais ao risco.
-10. O sistema deve manter capacidades úteis mesmo sem IA disponível.
+## Target users
 
-> Direção e critérios abaixo descrevem intenção de produto, não estado de implementação ou acceptance. Lifecycle atual: [Specifications](https://github.com/rgomids/axiom/blob/main/docs/specifications/README.md).
+- Developers and tech leads who use AI agents throughout the development lifecycle.
+- Projects with one or more repositories and distributed knowledge.
+- Teams that need to preserve decisions, context and evidence beyond conversations with models.
 
-## Direção de produto
-A POC E2E local-first comprovou o fluxo básico de instalação, Runtime, Project, Work Item e lifecycle SDD. O MVP evoluiu esse baseline e agora incorpora uma capacidade adicional considerada essencial para a proposta de valor: **coordenação multi-runtime e multi-agent dentro de uma entrega única**.
-O control plane continua local-first. A experiência deve permanecer guiada e orientada à intenção, mas o desenvolvimento deixa de depender de um único agente sequencial: a partir de um Plan aprovado, o Axiom deve conseguir derivar capabilities e child Executions, respeitar dependências e paralelismo, resolver cada child somente entre Runtimes e Model Profiles autorizados pelo operador e reconciliar os resultados em uma única entrega.
-O objetivo não é escolher automaticamente “o melhor modelo” de forma global. O operador define o conjunto permitido e suas políticas; o orquestrador descreve responsabilidade, capabilities, complexidade e budget, e o Lingo resolve a execução dentro dessas restrições. Coordenação entre agentes deve produzir estado/artifacts estruturados e rastreáveis, sem transformar raw chat em workflow truth ou Evidence.
-Além disso, a experiência deve possuir um **contrato previsível de saída**: conclusões de skills/CLI apresentam um summary curto e estável para sucesso, falha, authority negada ou execução interrompida; detalhes extensos, diagnósticos e Evidence ficam em artifact Markdown referenciado quando necessário. Todo texto ou artifact textual criado pelo Axiom no caminho suportado do MVP deve expor proveniência suficiente para identificar Axiom, versão executada e revisão/build quando disponível.
-Projects continuam podendo associar múltiplos Repositories. Colaboração ampla, multi-tenancy e control plane remoto permanecem possibilidades futuras, não requisitos iniciais.
+## Value proposition
 
-## Critérios de sucesso
-- Uma intenção pode ser rastreada até Specification, decisão, execução, Evidence e entrega.
-- Um Project pode ser criado, validado, reaberto e evoluído de forma determinística.
-- Contexto e decisões relevantes são recuperáveis sem depender de histórico de chat.
-- Um Plan pode ser decomposto em um Execution Graph com child Executions limitadas por scope, dependências, authority e budget.
-- Pelo menos dois Runtime paths autorizados pelo operador podem participar da mesma entrega sem redefinir o domínio do Axiom.
-- Child Executions podem coordenar contratos, blockers e artifacts por estado estruturado do Axiom e reconciliar trabalho isolado em um resultado integrado.
-- Runtime/Model provenance e uso/custo, quando fornecidos pelo Runtime, permanecem correlacionáveis à Execution correspondente.
+Axiom defines the domain, policies, contracts and lifecycle. **Lingo** is the executable local control plane that applies or coordinates these contracts. Together, they should:
 
-## Non-goals atuais
-- Substituir Codex, Claude, Kiro ou outros agentes de código.
-- Construir um runtime próprio equivalente a um agente completo.
-- Exigir cloud, colaboração multiusuário ou execução distribuída no primeiro ciclo.
-- Tratar Spec-Kit como dependência, framework base ou contrato de compatibilidade.
-- Conceder autonomia irrestrita a agentes.
+- organize Projects independently of a Repository;
+- guide changes through Specifications and versioned decisions;
+- select relevant context for each activity;
+- coordinate agent execution according to risk and authority;
+- produce durable Evidence;
+- reconcile code, documentation and state after each change.
+
+## Product principles
+
+1. **Axiom is not Lingo; Project is not Repository.**
+2. **Role is not Model; Execution is not Agent.**
+3. **Provider is not Transport; Integration is not MCP.**
+4. Specifications guide significant changes.
+5. Context should be selected, not dumped in full.
+6. Evidence is not raw chat history.
+7. Relevant operational state must survive conversations.
+8. Deterministic validation precedes probabilistic judgment.
+9. Autonomy and authority must be explicit and proportional to risk.
+10. The system must retain useful capabilities even when AI is unavailable.
+
+> The direction and criteria below describe product intent, not implementation or acceptance state. Current lifecycle: [Specifications](https://github.com/rgomids/axiom/blob/main/docs/specifications/README.md).
+
+## Product direction
+
+The local-first E2E POC proved the basic installation, Runtime, Project, Work Item and SDD lifecycle flow. The MVP evolved this baseline and now includes an additional capability considered essential to its value proposition: **multi-runtime and multi-agent coordination within a single delivery**.
+
+The control plane remains local-first. The experience should remain guided and intent-oriented, while development no longer depends on a single sequential agent: from an approved Plan, Axiom should derive capabilities and child Executions, respect dependencies and parallelism, resolve each child only among operator-authorized Runtimes and Model Profiles, and reconcile results into a single delivery.
+
+The goal is not to choose “the best model” globally and automatically. The operator defines the allowed set and policies; the orchestrator describes responsibility, capabilities, complexity and budget, and Lingo resolves execution within those constraints. Agent coordination must produce structured, traceable state/artifacts without turning raw chat into workflow truth or Evidence.
+
+The experience should also provide a **predictable output contract**: skill/CLI conclusions present a short, stable summary for success, failure, denied authority or interrupted execution; extensive details, diagnostics and Evidence belong in a referenced Markdown artifact when needed. Any text or textual artifact created by Axiom on the supported MVP path must expose enough provenance to identify Axiom, the executed version and revision/build when available.
+
+Projects may still associate multiple Repositories. Broad collaboration, multi-tenancy and a remote control plane remain future possibilities, not initial requirements.
+
+## Success criteria
+
+- An intent can be traced to a Specification, decision, execution, Evidence and delivery.
+- A Project can be created, validated, reopened and evolved deterministically.
+- Relevant context and decisions can be recovered without relying on chat history.
+- A Plan can be decomposed into an Execution Graph with child Executions bounded by scope, dependencies, authority and budget.
+- At least two operator-authorized Runtime paths can participate in the same delivery without redefining Axiom's domain.
+- Child Executions can coordinate contracts, blockers and artifacts through structured Axiom state and reconcile isolated work into an integrated result.
+- Runtime/Model provenance and usage/cost, when supplied by the Runtime, remain correlated with the corresponding Execution.
+
+## Current non-goals
+
+- Replace Codex, Claude, Kiro or other coding agents.
+- Build a proprietary runtime equivalent to a complete agent.
+- Require cloud, multiuser collaboration or distributed execution in the first cycle.
+- Treat Spec-Kit as a dependency, base framework or compatibility contract.
+- Grant agents unrestricted autonomy.

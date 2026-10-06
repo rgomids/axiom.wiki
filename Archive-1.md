@@ -1,37 +1,37 @@
-# 📸 Snapshot da página raiz — 13/09/2026
+# 📸 Root page snapshot — 13/09/2026
 
 > Historical archive. Source last edited 2026-09-17T12:32:10.931Z. Preserved as historical content; not current product, commands, architecture, implementation or acceptance.
 
-> Registro da página raiz antes da reorganização documental de 17/09/2026. Este conteúdo é histórico e pode conter status técnico desatualizado.
+> Record of the root page before the documentation reorganization of 17/09/2026. This content is historical and may contain outdated technical status.
 
-## Resumo executivo
-O Axiom nasce da evolução de uma proposta anterior baseada em um GPT gerador de harnesses. A direção registrada era construir uma solução mais robusta, inicialmente local-first e orientada por CLI, capaz de organizar múltiplos projetos e repositórios, preparar contexto para agentes e manter rastreabilidade entre produto, código, decisões e documentação.
+## Executive summary
+Axiom emerged from the evolution of an earlier proposal based on a harness-generating GPT. The recorded direction was to build a more robust solution, initially local-first and CLI-driven, capable of organizing multiple projects and repositories, preparing context for agents, and maintaining traceability between product, code, decisions, and documentation.
 
-## Problema central
-O desenvolvimento com agentes de IA costuma fragmentar regras de negócio, decisões técnicas, tarefas, evidências, documentação e histórico de execução.
+## Core problem
+Development with AI agents often fragments business rules, technical decisions, tasks, evidence, documentation, and execution history.
 
-## Proposta registrada
-Axiom é o produto, domínio, políticas e contratos que governam o ciclo. Lingo é o control plane local executável responsável por executar ou coordenar contratos do Axiom.
-Axiom mantém harness SDD, domínio e lifecycle próprios. Spec-Kit é uma referência upstream estratégica, sem dependência de runtime ou garantia de compatibilidade.
+## Recorded proposal
+Axiom is the product, domain, policies, and contracts that govern the cycle. Lingo is the executable local control plane responsible for executing or coordinating Axiom contracts.
+Axiom maintains its own SDD harness, domain, and lifecycle. Spec-Kit is a strategic upstream reference, with no runtime dependency or compatibility guarantee.
 
-## Princípios registrados
-1. Project não é Repository; Axiom não é Lingo.
-2. Role não é Model; Provider não é Transport; Integration não é MCP.
-3. Spec-Driven Development orienta o fluxo.
-4. Contexto deve ser selecionado.
-5. Estado operacional e Evidence não existem apenas em conversas.
-6. Configuração portátil não contém secrets nem estado da máquina.
-7. Validações determinísticas precedem julgamento probabilístico.
-8. Documentação evolui com o produto.
-9. Integrações externas são adaptadores.
-10. Autonomia deve ser explícita e proporcional ao risco.
-11. O sistema funciona parcialmente sem IA.
-12. A primeira versão valida um fluxo vertical pequeno.
+## Recorded principles
+1. Project is not Repository; Axiom is not Lingo.
+2. Role is not Model; Provider is not Transport; Integration is not MCP.
+3. Spec-Driven Development guides the workflow.
+4. Context must be selected.
+5. Operational state and Evidence do not exist only in conversations.
+6. Portable configuration contains neither secrets nor machine state.
+7. Deterministic validations precede probabilistic judgment.
+8. Documentation evolves with the product.
+9. External integrations are adapters.
+10. Autonomy must be explicit and proportional to risk.
+11. The system works partially without AI.
+12. The first version validates a small vertical workflow.
 
-## Status registrado em 13/09/2026
-Specification 002 aprovada; Plan do primeiro slice do Lingo em revisão humana no PR #4. Tasks e Implementation estavam registrados como bloqueados.
+## Recorded status on 13/09/2026
+Specification 002 approved; the Plan for the first Lingo slice under human review in PR #4. Tasks and Implementation were recorded as blocked.
 
-## Referências registradas
+## Recorded references
 - [PR #2](https://github.com/rgomids/axiom/pull/2)
 - [PR #3](https://github.com/rgomids/axiom/pull/3)
 - [PR #4](https://github.com/rgomids/axiom/pull/4)

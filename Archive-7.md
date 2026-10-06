@@ -1,12 +1,12 @@
-# 🎯 MVP e Estratégia de Evolução
+# 🎯 MVP and Evolution Strategy
 
 > Historical archive. Source last edited 2026-09-13T00:44:41.302Z. Preserved as historical content; not current product, commands, architecture, implementation or acceptance.
 
-## Primeiro vertical slice
-**Specification 002 — Lingo Project Initialization está aprovada.** O Plan do primeiro slice está em revisão humana no PR #4; Tasks e Implementation continuam bloqueados.
-A decisão humana mais recente refinou o slice: `init` cria a identidade e a configuração mínima do Project; a evolução posterior acontece por `update` explícito e validado. Essa mudança ainda precisa ser reconciliada no GitHub porque revisa a semântica anterior de FR-012.
+## First vertical slice
+**Specification 002 — Lingo Project Initialization is approved.** The first slice's Plan is under human review in PR #4; Tasks and Implementation remain blocked.
+The latest human decision refined the slice: `init` creates the Project's identity and minimum configuration; subsequent evolution happens through explicit, validated `update`. This change still needs to be reconciled on GitHub because it revises the previous semantics of FR-012.
 
-## Escopo mínimo do slice
+## Minimum slice scope
 ```plain text
 Project identity
 → id + slug + name
@@ -17,30 +17,30 @@ Project identity
 → Persist separate local installation state
 → Reopen / install / explicit update
 ```
-Runtime, Providers, Integrations, Model Profiles, Business Context, credential references e policies continuam opcionais no contrato mínimo. Um Project válido não depende de Provider obrigatório nem de readiness operacional.
+Runtime, Providers, Integrations, Model Profiles, Business Context, credential references, and policies remain optional in the minimum contract. A valid Project does not depend on a mandatory Provider or operational readiness.
 
-## Fora do primeiro recorte
-- dashboard completo;
-- colaboração multiusuário;
+## Outside the first slice
+- full dashboard;
+- multiuser collaboration;
 - multi-tenancy;
-- marketplace de agentes;
-- execução distribuída;
-- deploy autônomo em produção;
-- integração simultânea com todos os providers;
-- runtime próprio equivalente a um agente de código completo.
+- agent marketplace;
+- distributed execution;
+- autonomous production deployment;
+- simultaneous integration with all providers;
+- a dedicated runtime equivalent to a complete coding agent.
 
-## Critério de sucesso do primeiro slice
-O primeiro slice deve provar que um Project pode nascer mínimo, preservar identidade, manter portable intent separado de machine-local state, reabrir/instalar de forma determinística e evoluir por update explícito sem network ou IA. A travessia completa Specification → Plan → Implementation → Evidence continua sendo objetivo posterior do produto, não critério de conclusão deste slice.
+## First slice success criterion
+The first slice must prove that a Project can start with a minimum configuration, preserve identity, keep portable intent separate from machine-local state, reopen/install deterministically, and evolve through explicit updates without network access or AI. The full Specification → Plan → Implementation → Evidence traversal remains a later product objective, not a completion criterion for this slice.
 
-## Próximos blocos arquiteturais
-1. **Reconcile Specification 002 + Plan** — incorporar `id + slug + name`, working copy portátil em `projects/<slug>`, local state em `state/projects/<id>`, update incremental e backing Git opcional.
-2. **Fechar Plan do primeiro slice** — schema, persistence, security, update semantics e Acceptance Evidence; só então autorizar Tasks.
-3. **Runtime + Model Abstraction** — aprofundar discovery, Agent Profiles, Model Profiles e portabilidade sem tornar Runtime obrigatório para Project válido.
-4. **Capability + Integration Model** — vocabulary, negotiation, Transport e missing-capability behavior.
-5. **Execution Graph + Agent Orchestration** — Agent Planner, Orchestrator, parent/child Executions e Evidence.
-6. **Thin Runtime Skills / Adapters** — entrypoints e contratos sem duplicar workflows.
-7. **Portable Git backing/sync** — desenhar export, commit, sync, authority e conflict handling sem confundir backing repository com Repository associado ao Project.
-Esse é roadmap arquitetural; não autoriza Tasks nem Implementation.
+## Next architectural blocks
+1. **Reconcile Specification 002 + Plan** — incorporate `id + slug + name`, portable working copy in `projects/<slug>`, local state in `state/projects/<id>`, incremental updates, and optional Git backing.
+2. **Finalize the first slice's Plan** — schema, persistence, security, update semantics, and Acceptance Evidence; only then authorize Tasks.
+3. **Runtime + Model Abstraction** — deepen discovery, Agent Profiles, Model Profiles, and portability without making Runtime mandatory for a valid Project.
+4. **Capability + Integration Model** — vocabulary, negotiation, Transport, and missing-capability behavior.
+5. **Execution Graph + Agent Orchestration** — Agent Planner, Orchestrator, parent/child Executions, and Evidence.
+6. **Thin Runtime Skills / Adapters** — entrypoints and contracts without duplicating workflows.
+7. **Portable Git backing/sync** — design export, commit, sync, authority, and conflict handling without confusing the backing repository with a Repository associated with the Project.
+This is an architectural roadmap; it does not authorize Tasks or Implementation.
 
-## Linha de pesquisa separada
-**Spec-Kit Upstream Watch** continua Planned e sem mecanismo escolhido. Spec-Kit permanece upstream estratégico, não dependência.
+## Separate research track
+**Spec-Kit Upstream Watch** remains Planned with no mechanism selected. Spec-Kit remains strategic upstream, not a dependency.

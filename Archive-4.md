@@ -1,111 +1,111 @@
-# ❓ Decisões Estratégicas em Aberto
+# ❓ Open Strategic Decisions
 
 > Historical archive. Source last edited 2026-09-13T00:44:19.092Z. Preserved as historical content; not current product, commands, architecture, implementation or acceptance.
 
-> Esta página separa decisões aceitas, decisões humanas recentes ainda aguardando reconciliation no GitHub e perguntas realmente abertas. O GitHub continua sendo a fonte de verdade do estado técnico versionado.
+> This page separates accepted decisions, recent human decisions still awaiting reconciliation on GitHub, and questions that are truly open. GitHub remains the source of truth for versioned technical state.
 
-## Decisão aceita — Axiom ↔ Spec-Kit
-**ADR-0002:** implementação independente do Axiom orientada por aprendizados do Spec-Kit.
-- Axiom possui seu próprio harness SDD, domínio e lifecycle.
-- Spec-Kit é referência upstream estratégica, não runtime, dependência, framework base, adapter obrigatório ou contrato de compatibilidade.
-- Import/export, adapters e compatibilidade exigem necessidade concreta e decisão própria.
-- Modelo de aprendizado: **Observe → Research → Validate → Decide → Implement natively**.
-- Spec-Kit Upstream Watch: **Planned**; nenhuma automação ou escolha de tecnologia foi feita.
-Detalhes e evidências permanecem no [PR #2](https://github.com/rgomids/axiom/pull/2).
+## Accepted decision — Axiom ↔ Spec-Kit
+**ADR-0002:** independent Axiom implementation guided by lessons from Spec-Kit.
+- Axiom has its own SDD harness, domain, and lifecycle.
+- Spec-Kit is a strategic upstream reference, not a runtime, dependency, base framework, mandatory adapter, or compatibility contract.
+- Import/export, adapters, and compatibility require a concrete need and their own decision.
+- Learning model: **Observe → Research → Validate → Decide → Implement natively**.
+- Spec-Kit Upstream Watch: **Planned**; no automation or technology choice has been made.
+Details and evidence remain in [PR #2](https://github.com/rgomids/axiom/pull/2).
 
-## Direção atual de produto
-A primeira fase é uma **CLI pessoal local-first**. Colaboração para times, multi-tenancy e control plane remoto/híbrido permanecem possibilidades posteriores, não requisitos do primeiro slice.
+## Current product direction
+The first phase is a **personal local-first CLI**. Team collaboration, multi-tenancy, and a remote/hybrid control plane remain later possibilities, not requirements for the first slice.
 
-## Modelo operacional aceito para a primeira fase
-**Local-first com sincronização opcional.** A working copy portátil do Project vive localmente e pode futuramente possuir backing Git para export/sync. Cloud-first e modelo híbrido permanecem alternativas futuras, não o baseline atual.
+## Accepted operational model for the first phase
+**Local-first with optional synchronization.** The portable Project working copy lives locally and may have Git backing for export/sync in the future. Cloud-first and a hybrid model remain future alternatives, not the current baseline.
 
-## Papel aceito do Axiom/Lingo
-Axiom define domínio, lifecycle, políticas e contratos; Lingo executa ou coordena esses contratos localmente. O sistema pode preparar contexto, conduzir workflows determinísticos, planejar/orquestrar agentes e delegar execução a runtimes externos conforme cada Specification autorizar. O escopo concreto de automação continua feature-scoped; não existe autorização global para autonomia irrestrita.
+## Accepted role of Axiom/Lingo
+Axiom defines the domain, lifecycle, policies, and contracts; Lingo executes or coordinates those contracts locally. The system can prepare context, conduct deterministic workflows, plan/orchestrate agents, and delegate execution to external runtimes as authorized by each Specification. The concrete scope of automation remains feature-scoped; there is no global authorization for unrestricted autonomy.
 
-## Fonte de verdade
-A separação atual já está parcialmente decidida:
-- GitHub do Axiom é a fonte de verdade do estado técnico versionado do produto;
-- Portable Project Manifest contém intenção compartilhável/versionável do Project;
-- `~/.axiom/projects/<slug>/` é a working copy portátil padrão decidida em revisão humana;
-- `~/.axiom/state/projects/<project-id>/` contém apenas estado machine-local;
-- Repositories associados ao Project permanecem independentes da localização do Portable Project;
-- providers externos continuam fontes autoritativas para seus próprios records, sem substituir o domínio Axiom.
-Ownership agregado, colaboração remota e sincronização multiusuário ampla continuam abertos.
+## Source of truth
+The current separation is already partially decided:
+- Axiom's GitHub is the source of truth for the product's versioned technical state;
+- the Portable Project Manifest contains shareable/versionable Project intent;
+- `~/.axiom/projects/<slug>/` is the default portable working copy decided in human review;
+- `~/.axiom/state/projects/<project-id>/` contains only machine-local state;
+- Repositories associated with the Project remain independent of the Portable Project location;
+- external providers remain authoritative sources for their own records, without replacing the Axiom domain.
+Aggregate ownership, remote collaboration, and broad multiuser synchronization remain open.
 
-## Autonomia e segurança
-Definir permissões por ação, ambiente, risco, projeto, usuário e executor.
+## Autonomy and security
+Define permissions by action, environment, risk, project, user, and executor.
 
-## Gestão de tarefas
-- modelo interno próprio;
-- sincronização bidirecional com providers;
-- agregação de tarefas externas;
-- tarefas pertencentes ao projeto e relacionadas a múltiplos repositórios.
+## Task management
+- its own internal model;
+- bidirectional synchronization with providers;
+- aggregation of external tasks;
+- tasks belonging to the project and related to multiple repositories.
 
-## Primeiro executor
-Determinar qual executor será suportado inicialmente e quais capacidades formarão o contrato de integração.
+## First executor
+Determine which executor will be supported initially and which capabilities will form the integration contract.
 
 ## Definition of Done
-Definir quais validações são obrigatórias por tipo e risco da mudança.
+Define which validations are mandatory by change type and risk.
 
-## Primeiro experimento/MVP escolhido
-Specification 002 — **Lingo Project Initialization** é o primeiro vertical slice aprovado. O Plan permanece em revisão no PR #4. A decisão humana posterior adicionou evolução incremental por `update`, `slug` e backing Git opcional; esses pontos aguardam reconciliation versionada antes de Tasks/Implementation.
+## Selected first experiment/MVP
+Specification 002 — **Lingo Project Initialization** is the first approved vertical slice. The Plan remains under review in PR #4. The later human decision added incremental evolution through `update`, `slug`, and optional Git backing; these points await versioned reconciliation before Tasks/Implementation.
 
-## Hipóteses tecnológicas em avaliação
+## Technology hypotheses under evaluation
 
-> Os itens desta seção são apenas hipóteses de pesquisa. Não representam decisões arquiteturais, dependências confirmadas ou compromissos de implementação do Axiom.
+> The items in this section are research hypotheses only. They do not represent architectural decisions, confirmed dependencies, or Axiom implementation commitments.
 
-### Otimização de contexto e consumo de tokens
-Objetivo: avaliar mecanismos capazes de reduzir custo, melhorar a seleção de contexto e aumentar a eficiência das interações com os modelos.
+### Context optimization and token consumption
+Objective: evaluate mechanisms capable of reducing cost, improving context selection, and increasing the efficiency of interactions with models.
 - [RTK](https://github.com/rtk-ai/rtk)
-- Hipótese: contribuir para a redução do consumo de tokens e para a organização do contexto entregue aos agentes.
+- Hypothesis: contribute to reducing token consumption and organizing the context delivered to agents.
 - [Caveman](https://github.com/JuliusBrussee/caveman)
-- Hipótese: oferecer mecanismos úteis de gerenciamento, persistência ou compactação de contexto.
+- Hypothesis: offer useful mechanisms for context management, persistence, or compression.
 - [Ponytail](https://github.com/DietrichGebert/ponytail)
-- Hipótese: fornecer estratégias alternativas de contexto ou memória que possam ser aproveitadas pelo Axiom.
+- Hypothesis: provide alternative context or memory strategies that Axiom could use.
 - [Graphify](https://github.com/Graphify-Labs/graphify)
-- Hipótese: transformar código, documentação, schemas e configurações em um grafo de conhecimento consultável, reduzindo releituras e melhorando a recuperação estruturada de contexto para os agentes.
+- Hypothesis: transform code, documentation, schemas, and configuration into a queryable knowledge graph, reducing rereads and improving structured context retrieval for agents.
 
-### Catálogo adicional de skills
-Objetivo: avaliar o reaproveitamento de skills existentes como referência ou ponto de partida para capacidades especializadas.
+### Additional skills catalog
+Objective: evaluate the reuse of existing skills as references or starting points for specialized capabilities.
 - [Agent Skills — Tech Leads Club](https://github.com/tech-leads-club/agent-skills)
-- Hipótese: acelerar a evolução do catálogo de skills por meio de análise, adaptação ou reutilização seletiva.
+- Hypothesis: accelerate the evolution of the skills catalog through analysis, adaptation, or selective reuse.
 
-### Critérios mínimos de avaliação
-- compatibilidade com a arquitetura e o modelo local-first;
-- benefício mensurável sobre consumo de tokens ou qualidade do contexto;
-- maturidade, manutenção e licença;
-- impacto em segurança, privacidade e portabilidade;
-- facilidade de substituição;
-- custo operacional e complexidade adicionada;
-- possibilidade de adoção parcial sem acoplamento estrutural.
+### Minimum evaluation criteria
+- compatibility with the architecture and local-first model;
+- measurable benefit for token consumption or context quality;
+- maturity, maintenance, and license;
+- impact on security, privacy, and portability;
+- ease of replacement;
+- operational cost and added complexity;
+- possibility of partial adoption without structural coupling.
 
-### Resultados possíveis
-Cada hipótese deverá ser classificada futuramente como:
-- aceita;
-- rejeitada;
-- adiada;
-- substituída por alternativa mais adequada.
+### Possible outcomes
+Each hypothesis must eventually be classified as:
+- accepted;
+- rejected;
+- deferred;
+- replaced with a more suitable alternative.
 
-## Decisão aceita — Lingo Control Plane
+## Accepted decision — Lingo Control Plane
 **ADR-0003 — Lingo as Axiom Local Control Plane: Accepted.**
-Axiom permanece produto/domínio/políticas/contracts; Lingo é a camada executável local. Skills e runtime adapters tendem a ser entrypoints finos; workflows centrais não devem ser duplicados por runtime.
+Axiom remains the product/domain/policies/contracts; Lingo is the local executable layer. Skills and runtime adapters tend to be thin entrypoints; core workflows must not be duplicated per runtime.
 
-## Decisão aceita — Portable Project Manifest
+## Accepted decision — Portable Project Manifest
 **ADR-0004 — Portable Project Manifest: Accepted.**
-A parte portátil do Project é explicitamente versionada e compartilhável, separada de machine-local state. `axiom.yaml` é a representação atual do contrato portátil; detalhes concretos da v1 pertencem à Specification 002/Plan.
+The portable part of the Project is explicitly versioned and shareable, separate from machine-local state. `axiom.yaml` is the current representation of the portable contract; concrete v1 details belong to Specification 002/Plan.
 
-## Decisões humanas de 2026-09-12 — pending versioned reconciliation
-Estas decisões foram aprovadas em revisão humana posterior à aprovação original da Specification 002 e precisam ser reconciliadas no PR #4 antes de Tasks/Implementation:
-- working copy portátil padrão: `~/.axiom/projects/<slug>/`;
+## Human decisions of 2026-09-12 — pending versioned reconciliation
+These decisions were approved in human review after the original approval of Specification 002 and need to be reconciled in PR #4 before Tasks/Implementation:
+- default portable working copy: `~/.axiom/projects/<slug>/`;
 - local state: `~/.axiom/state/projects/<project-id>/`;
-- Project identity: `id` UUID v4 imutável + `slug` humano único por instalação + `name` de apresentação;
-- `init` cria o mínimo; evolução do mesmo Project ocorre por `update` explícito e validado;
-- backing Git opcional para export/sync da parte portátil, sem transformar esse backing em Repository associado ao Project;
-- commit/sync remoto permanece efeito externo controlado por authority explícita.
+- Project identity: immutable UUID v4 `id` + human-readable `slug` unique per installation + display `name`;
+- `init` creates the minimum; the same Project evolves through an explicit, validated `update`;
+- optional Git backing for export/sync of the portable part, without turning that backing into a Repository associated with the Project;
+- remote commit/sync remains an external effect controlled by explicit authority.
 
-## Questões ainda abertas
-- limites futuros de Agent Planner e Orchestrator além do primeiro slice;
-- runtime/model discovery e capability negotiation completos;
-- Integration bootstrap e primeiros adapters reais;
-- modelo colaborativo/cloud/híbrido posterior ao local-first;
-- sincronização multiusuário e resolução de conflitos remotos além do backing Git inicial.
+## Questions still open
+- future limits of Agent Planner and Orchestrator beyond the first slice;
+- full runtime/model discovery and capability negotiation;
+- Integration bootstrap and the first real adapters;
+- a collaborative/cloud/hybrid model after local-first;
+- multiuser synchronization and remote conflict resolution beyond the initial Git backing.

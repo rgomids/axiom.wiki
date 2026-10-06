@@ -1,15 +1,15 @@
-# Documentação técnica
+# Technical documentation
 
-Artifacts que precisam evoluir com código, contrato ou arquitetura permanecem versionados e revisados por PR.
+Artifacts that must evolve with code, contracts or architecture remain versioned and reviewed through PRs.
 
-| Tema | Fonte canônica |
+| Topic | Canonical source |
 |---|---|
-| Comportamento e Evidence | [Specifications](https://github.com/rgomids/axiom/tree/main/docs/specifications) |
-| Decisões técnicas | [ADRs](https://github.com/rgomids/axiom/tree/main/docs/decisions) |
-| Estrutura e C4 | [Architecture](https://github.com/rgomids/axiom/tree/main/docs/architecture) |
-| Desenvolvimento e release | [Development](https://github.com/rgomids/axiom/tree/main/docs/development) · [Contributing](https://github.com/rgomids/axiom/blob/main/CONTRIBUTING.md) |
-| Pesquisa técnica | [Research](https://github.com/rgomids/axiom/tree/main/docs/research) |
-| Segurança | [Security](https://github.com/rgomids/axiom/tree/main/docs/security) |
-| Governança | [Constitution](https://github.com/rgomids/axiom/blob/main/docs/product/constitution.md) · [Documentation](https://github.com/rgomids/axiom/blob/main/docs/documentation.md) |
+| Behavior and Evidence | [Specifications](https://github.com/rgomids/axiom/tree/main/docs/specifications) |
+| Technical decisions | [ADRs](https://github.com/rgomids/axiom/tree/main/docs/decisions) |
+| Structure and C4 | [Architecture](https://github.com/rgomids/axiom/tree/main/docs/architecture) |
+| Development and release | [Development](https://github.com/rgomids/axiom/tree/main/docs/development) · [Contributing](https://github.com/rgomids/axiom/blob/main/CONTRIBUTING.md) |
+| Technical research | [Research](https://github.com/rgomids/axiom/tree/main/docs/research) |
+| Security | [Security](https://github.com/rgomids/axiom/tree/main/docs/security) |
+| Governance | [Constitution](https://github.com/rgomids/axiom/blob/main/docs/product/constitution.md) · [Documentation](https://github.com/rgomids/axiom/blob/main/docs/documentation.md) |
 
-[Issues](https://github.com/rgomids/axiom/issues), [PRs](https://github.com/rgomids/axiom/pulls) e [Projects](https://github.com/rgomids/axiom/projects) mantêm tracking operacional. [Releases](https://github.com/rgomids/axiom/releases) e [Changelog](https://github.com/rgomids/axiom/blob/main/CHANGELOG.md) registram distribuição e histórico.
+[Issues](https://github.com/rgomids/axiom/issues), [PRs](https://github.com/rgomids/axiom/pulls) and [Projects](https://github.com/rgomids/axiom/projects) maintain operational tracking. [Releases](https://github.com/rgomids/axiom/releases) and the [Changelog](https://github.com/rgomids/axiom/blob/main/CHANGELOG.md) record distribution and history.

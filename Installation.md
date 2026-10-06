@@ -1,9 +1,9 @@
-# Instalação
+# Installation
 
-Instale distribuição publicada sem checkout ou toolchain Go. [Guia versionado de instalação](https://github.com/rgomids/axiom/blob/main/docs/installation.md) mantém comandos, plataformas, pré-requisitos, PATH, upgrades e troubleshooting junto ao código.
+Install a published distribution without a checkout or Go toolchain. The [versioned installation guide](https://github.com/rgomids/axiom/blob/main/docs/installation.md) maintains commands, platforms, prerequisites, PATH, upgrades and troubleshooting alongside code.
 
-Stable é seleção padrão. Release candidate exige tag exata; não existe canal RC flutuante. Consulte guia para sintaxe POSIX e PowerShell. Não reutilize instruções históricas deste arquivo.
+Stable is the default selection. A release candidate requires an exact tag; there is no floating RC channel. Consult the guide for POSIX and PowerShell syntax. Do not reuse historical instructions from this archive.
 
-Após instalar, verifique `axiom version` e `axiom help`; execute `axiom first-run` para configurar skills dos Runtimes detectados. Bootstrap não instala Runtime nem autentica Provider.
+After installation, check `axiom version` and `axiom help`; run `axiom first-run` to configure skills for detected Runtimes. Bootstrap does not install a Runtime or authenticate a Provider.
 
-[Primeiro workflow](Getting-Started) · [Comandos e recuperação](https://github.com/rgomids/axiom/blob/main/docs/commands.md) · [Releases](https://github.com/rgomids/axiom/releases)
+[First workflow](Getting-Started) · [Commands and recovery](https://github.com/rgomids/axiom/blob/main/docs/commands.md) · [Releases](https://github.com/rgomids/axiom/releases)

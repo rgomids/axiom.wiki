@@ -1,36 +1,36 @@
-# 📦 Versão Anterior — Harness SDD Gerado por GPT
+# 📦 Previous Version — GPT-Generated SDD Harness
 
 > Historical archive. Source last edited 2026-08-06T22:13:12.307Z. Preserved as historical content; not current product, commands, architecture, implementation or acceptance.
 
-## Contexto histórico
-A primeira concepção do projeto era um GPT responsável por gerar harnesses estáticos de Spec-Driven Development para diferentes executores.
+## Historical context
+The project's first conception was a GPT responsible for generating static Spec-Driven Development harnesses for different executors.
 
-## Proposta anterior
-- wrapper do GitHub Spec Kit;
-- agentes especializados por fase;
-- handoffs persistidos em arquivos;
-- revisores independentes;
-- policies e quality gates;
-- providers configuráveis;
-- estrutura `.agent/` gerada por projeto.
+## Previous proposal
+- GitHub Spec Kit wrapper;
+- agents specialized by phase;
+- handoffs persisted in files;
+- independent reviewers;
+- policies and quality gates;
+- configurable providers;
+- `.agent/` structure generated per project.
 
-## Limitações identificadas
-- dependência das capacidades e limites de um GPT personalizado;
-- dificuldade para administrar muitos arquivos e versões do próprio gerador;
-- ausência de estado operacional robusto;
-- pouca capacidade de consolidar múltiplos projetos e repositórios;
-- papel limitado na manutenção contínua da documentação;
-- falta de uma visão transversal de tarefas e execuções.
+## Identified limitations
+- dependence on a custom GPT's capabilities and limits;
+- difficulty managing many files and versions of the generator itself;
+- lack of robust operational state;
+- limited ability to consolidate multiple projects and repositories;
+- limited role in continuous documentation maintenance;
+- lack of a cross-cutting view of tasks and executions.
 
-## Elementos preservados
-A evolução para Axiom mantém conceitos válidos da proposta anterior:
+## Preserved elements
+The evolution to Axiom retains valid concepts from the previous proposal:
 - Spec-Driven Development;
-- contexto controlado por etapa;
-- revisão independente;
-- segurança como gate;
-- adapters por capacidade;
-- rastreabilidade entre requisitos, código e documentação;
-- participação humana proporcional ao risco.
+- context controlled by stage;
+- independent review;
+- security as a gate;
+- adapters by capability;
+- traceability between requirements, code, and documentation;
+- human participation proportional to risk.
 
 ## Status
-Esta versão permanece como referência histórica e fonte de requisitos, mas deixou de representar o produto atual.
+This version remains a historical reference and source of requirements, but no longer represents the current product.

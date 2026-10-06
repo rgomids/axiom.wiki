@@ -1,58 +1,58 @@
-# 🧩 Domínios e Capacidades do Produto
+# 🧩 Product Domains and Capabilities
 
 > Historical archive. Source last edited 2026-09-13T00:42:58.982Z. Preserved as historical content; not current product, commands, architecture, implementation or acceptance.
 
-## Domínios iniciais
+## Initial domains
 
 ### Workspace
-Visão operacional dos projetos, tarefas ativas, agentes, integrações, políticas e histórico de execução.
+Operational view of projects, active tasks, agents, integrations, policies, and execution history.
 
-### Projeto
-Entidade independente de repositório. Um projeto pode agregar backend, infraestrutura, clientes web, aplicações móveis e outros componentes.
+### Project
+An entity independent of a repository. A project can bring together backend, infrastructure, web clients, mobile applications, and other components.
 
-### Especificações e conhecimento
-Constituição, requisitos, especificações, planos, ADRs, tarefas, relatórios de validação e registros de release devem possuir rastreabilidade.
+### Specifications and knowledge
+The constitution, requirements, specifications, plans, ADRs, tasks, validation reports, and release records must be traceable.
 
-### Execução com agentes
-Axiom seleciona contexto, aplica políticas, prepara instruções, aciona o executor, recebe resultados e registra evidências.
+### Execution with agents
+Axiom selects context, applies policies, prepares instructions, invokes the executor, receives results, and records evidence.
 
-### Documentação viva
-Código, regra de negócio, arquitetura, decisões, testes e documentação operacional devem permanecer coerentes conforme o projeto evolui.
+### Living documentation
+Code, business rules, architecture, decisions, tests, and operational documentation must remain consistent as the project evolves.
 
-### Gestão operacional
-A ferramenta deve consolidar tarefas, bloqueios, decisões pendentes, validações e releases de múltiplos projetos.
+### Operational management
+The tool must consolidate tasks, blockers, pending decisions, validations, and releases across multiple projects.
 
-## Autoridade do domínio
-Axiom mantém autoritativos seus próprios conceitos: Workspace, Project, Repository, Work Item, Specification, Plan, Decision, Execution, Evidence, Artifact, Agent, Provider, Integration e Release. Nenhum conceito do Spec-Kit substitui automaticamente conceitos do Axiom.
-Axiom também é responsável pelo próprio harness SDD e lifecycle. Padrões externos só avançam após validação contra um problema do Axiom; divergência deliberada é permitida.
+## Domain authority
+Axiom keeps its own concepts authoritative: Workspace, Project, Repository, Work Item, Specification, Plan, Decision, Execution, Evidence, Artifact, Agent, Provider, Integration, and Release. No Spec-Kit concept automatically replaces Axiom concepts.
+Axiom is also responsible for its own SDD harness and lifecycle. External patterns advance only after validation against an Axiom problem; deliberate divergence is allowed.
 
-## Capacidades esperadas
-- descoberta e cadastro de múltiplos repositórios;
-- contexto por projeto, atividade e agente;
-- histórico estruturado de execução;
-- classificação de risco e políticas de aprovação;
-- validação determinística sempre que possível;
-- adaptadores para source control, tracking e documentação;
-- operação básica mesmo sem IA disponível.
+## Expected capabilities
+- discovery and registration of multiple repositories;
+- context by project, activity, and agent;
+- structured execution history;
+- risk classification and approval policies;
+- deterministic validation whenever possible;
+- adapters for source control, tracking, and documentation;
+- basic operation even without AI available.
 
-## Refinamento arquitetural
+## Architectural refinement
 
-### Axiom e Lingo
-Axiom mantém domínio, lifecycle, políticas e contratos. Lingo é o **Control Plane local executável aceito pela ADR-0003** para configuração e lifecycle operacional de Project, workflows, Agent Planner, Orchestrator, resolução de runtime/model/capabilities, bootstrap de Integration, execution state, Evidence e CLI/Wizard.
+### Axiom and Lingo
+Axiom maintains the domain, lifecycle, policies, and contracts. Lingo is the **executable local Control Plane accepted by ADR-0003** for Project configuration and operational lifecycle, workflows, Agent Planner, Orchestrator, runtime/model/capabilities resolution, Integration bootstrap, execution state, Evidence, and CLI/Wizard.
 
-### Project e Business Context
-Project é conceito lógico independente de Repository, sem decisão de aggregate root ou ownership total. Pode relacionar múltiplos Repositories, Work Items, documentação, Integrations, Model Profiles e Business Context durável.
-A identidade do Project é composta por papéis distintos: `id` UUID v4 imutável como identidade canônica, `slug` humano único na instalação para CLI/localização portátil e `name` de apresentação. O Project nasce mínimo e pode evoluir por update explícito preservando o `id`.
+### Project and Business Context
+Project is a logical concept independent of Repository, with no decision on aggregate root or full ownership. It can relate multiple Repositories, Work Items, documentation, Integrations, Model Profiles, and durable Business Context.
+Project identity comprises distinct roles: an immutable UUID v4 `id` as canonical identity, a human-readable `slug` unique within the installation for CLI/portable location, and a display `name`. A Project starts minimal and can evolve through an explicit update that preserves its `id`.
 
-### Agent planning e Execution
-Agent Planner deriva capabilities, roles, constraints e topologia a partir do Plan. Orchestrator coordena dependências, progresso, decisões humanas, aderência ao Plan, Evidence e reconciliação. Roles especializadas são capability profiles, não modelos concretos. Execution permanece distinta de Agent e pode possuir parent/child executions.
+### Agent planning and Execution
+Agent Planner derives capabilities, roles, constraints, and topology from the Plan. Orchestrator coordinates dependencies, progress, human decisions, adherence to the Plan, Evidence, and reconciliation. Specialized Roles are capability profiles, not concrete models. Execution remains distinct from Agent and may have parent/child executions.
 
-### Runtime e modelos
-`Role != Model`. Agent Profiles expressam role, capabilities, políticas e requisitos de reasoning/context. Model Profiles são configuráveis por runtime; descoberta de modelos pertence ao runtime adapter.
+### Runtime and models
+`Role != Model`. Agent Profiles express role, capabilities, policies, and reasoning/context requirements. Model Profiles are configurable by runtime; model discovery belongs to the runtime adapter.
 
-### Providers e integração
-`Provider -> Capability -> Integration -> Transport`. MCP é Transport possível, não domínio nem sinônimo de Integration. Capability negotiation deve declarar suporte e lacunas antes da execução.
+### Providers and integration
+`Provider -> Capability -> Integration -> Transport`. MCP is a possible Transport, not a domain or a synonym for Integration. Capability negotiation must declare support and gaps before execution.
 
-### Portabilidade e segurança
-A ADR-0004 estabelece que a definição portátil do Project **é versionada e compartilhável**. Credentials, secrets, paths absolutos, PIDs, caches e estado específico da máquina ficam fora dela. Integrações armazenam referências de credenciais, nunca valores secretos.
-A decisão humana mais recente separa fisicamente os espaços: `~/.axiom/projects/<slug>/` para a working copy portátil e `~/.axiom/state/projects/<project-id>/` para installation state. Um backing Git opcional pode exportar/sincronizar a parte portátil; ele permanece distinto dos Repositories associados ao Project e remote mutations exigem authority explícita.
+### Portability and security
+ADR-0004 establishes that the portable Project definition **is versioned and shareable**. Credentials, secrets, absolute paths, PIDs, caches, and machine-specific state remain outside it. Integrations store credential references, never secret values.
+The most recent human decision physically separates the spaces: `~/.axiom/projects/<slug>/` for the portable working copy and `~/.axiom/state/projects/<project-id>/` for installation state. Optional Git backing can export/synchronize the portable part; it remains distinct from the Repositories associated with the Project, and remote mutations require explicit authority.

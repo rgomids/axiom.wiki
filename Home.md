@@ -1,27 +1,27 @@
 # Axiom
 
-Axiom governa desenvolvimento assistido por IA: intenção, especificações, decisões, execução, validação e Evidence. Lingo é seu control plane local.
+Axiom governs AI-assisted development: intent, specifications, decisions, execution, validation and Evidence. Lingo is its local control plane.
 
-## Produto
+## Product
 
-- [Visão, problema, público e princípios](Product-Vision)
-- [Fluxos de produto](Product-Flows)
-- [Conceitos](Concepts)
-- [Direção de evolução](Roadmap)
+- [Vision, problem, audience and principles](Product-Vision)
+- [Product flows](Product-Flows)
+- [Concepts](Concepts)
+- [Evolution direction](Roadmap)
 
-## Começar e utilizar
+## Getting started and using Axiom
 
-- [Instalação](Installation)
-- [Primeiro Project e workflow](Getting-Started)
-- [Comandos e configuração](https://github.com/rgomids/axiom/blob/main/docs/commands.md)
-- [Suporte](https://github.com/rgomids/axiom/blob/main/SUPPORT.md)
+- [Installation](Installation)
+- [First Project and workflow](Getting-Started)
+- [Commands and configuration](https://github.com/rgomids/axiom/blob/main/docs/commands.md)
+- [Support](https://github.com/rgomids/axiom/blob/main/SUPPORT.md)
 
-## Fontes canônicas
+## Canonical sources
 
-Wiki reúne documentação pública orientada à leitura e utilização. [Repositório](https://github.com/rgomids/axiom) mantém contratos e artifacts que evoluem com o código. [Documentação técnica](Technical-Documentation) conecta Specifications, ADRs, arquitetura, desenvolvimento, pesquisa e segurança.
+The Wiki provides public documentation for reading and using Axiom. The [Repository](https://github.com/rgomids/axiom) maintains contracts and artifacts that evolve with code. [Technical documentation](Technical-Documentation) links Specifications, ADRs, architecture, development, research and security.
 
-Roadmap expressa direção; código, merge e publicação não substituem acceptance humano. Disponibilidade: [Releases](https://github.com/rgomids/axiom/releases). Lifecycle e Evidence: [Specifications](https://github.com/rgomids/axiom/blob/main/docs/specifications/README.md).
+The roadmap describes direction; code, merge and publication do not replace human acceptance. Availability: [Releases](https://github.com/rgomids/axiom/releases). Lifecycle and Evidence: [Specifications](https://github.com/rgomids/axiom/blob/main/docs/specifications/README.md).
 
-## Histórico
+## History
 
-[Arquivo histórico](Archive) preserva material antigo com aviso explícito. Não define estado atual nem autoriza implementação.
+The [historical archive](Archive) preserves older material with explicit warnings. It does not define current state or authorize implementation.

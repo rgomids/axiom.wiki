@@ -2,19 +2,19 @@
 
 [Home](Home)
 
-## Produto
+## Product
 
-- [Visão](Product-Vision)
-- [Fluxos](Product-Flows)
-- [Conceitos](Concepts)
+- [Vision](Product-Vision)
+- [Flows](Product-Flows)
+- [Concepts](Concepts)
 - [Roadmap](Roadmap)
 
-## Utilização
+## Usage
 
-- [Instalação](Installation)
-- [Primeiro workflow](Getting-Started)
+- [Installation](Installation)
+- [First workflow](Getting-Started)
 
-## Referência
+## Reference
 
-- [Documentação técnica](Technical-Documentation)
-- [Histórico](Archive)
+- [Technical documentation](Technical-Documentation)
+- [History](Archive)

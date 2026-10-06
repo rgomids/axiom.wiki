@@ -1,48 +1,48 @@
-# 🧠 Contexto, Memória e Rastreabilidade
+# 🧠 Context, Memory, and Traceability
 
 > Historical archive. Source last edited 2026-09-13T00:43:06.296Z. Preserved as historical content; not current product, commands, architecture, implementation or acceptance.
 
 ## Context builder
-O principal diferencial do Axiom deve ser selecionar contexto relevante, em vez de simplesmente enviar todos os arquivos ao modelo.
-Para cada execução, o contexto pode incluir:
-- especificação e critérios de aceitação;
-- decisões arquiteturais aplicáveis;
-- políticas e restrições;
-- repositórios e arquivos relevantes;
-- histórico recente da atividade;
-- evidências e bloqueios;
-- contexto compartilhado entre componentes.
+Axiom's main differentiator should be selecting relevant context instead of simply sending all files to the model.
+For each execution, context may include:
+- specification and acceptance criteria;
+- applicable architectural decisions;
+- policies and constraints;
+- relevant repositories and files;
+- recent activity history;
+- evidence and blockers;
+- context shared between components.
 
-## Eventos estruturados
-Conversas não devem ser a única fonte de histórico. Fatos relevantes precisam ser promovidos para eventos persistidos, como:
-- atividade bloqueada;
-- decisão necessária;
-- risco identificado;
-- falha de validação;
-- alteração de escopo;
-- conclusão de etapa;
-- aprovação ou waiver humano.
+## Structured events
+Conversations must not be the only source of history. Relevant facts need to be promoted into persisted events, such as:
+- blocked activity;
+- decision required;
+- identified risk;
+- validation failure;
+- scope change;
+- stage completion;
+- human approval or waiver.
 
-## Rastreabilidade desejada
+## Desired traceability
 ```plain text
-Requisito
-→ Especificação
-→ Decisão arquitetural
-→ Tarefas
-→ Repositórios e alterações
-→ Testes e validações
-→ Documentação
+Requirement
+→ Specification
+→ Architectural decision
+→ Tasks
+→ Repositories and changes
+→ Tests and validations
+→ Documentation
 → Release
 ```
 
-## Operação sem IA
-O sistema deve continuar capaz de listar projetos, consultar tarefas, validar estruturas, verificar inconsistências e exportar contexto mesmo quando nenhum modelo estiver disponível.
+## Operation without AI
+The system must remain capable of listing projects, querying tasks, validating structures, checking inconsistencies, and exporting context even when no model is available.
 
-## Execution graph e Evidence
-Uma Execution principal pode coordenar child Executions de arquitetura, backend, frontend, database, review e documentação. Cada child Execution deve produzir ou referenciar Evidence durável: comandos, testes, diffs, findings, mudanças em providers/documentação, status, failures e approvals.
-O Orchestrator acompanha estado e resultados sem depender de chat history. `Execution != Agent`; Evidence também não é raw chat nem prova automática de correção.
+## Execution graph and Evidence
+A main Execution can coordinate child Executions for architecture, backend, frontend, database, review, and documentation. Each child Execution must produce or reference durable Evidence: commands, tests, diffs, findings, changes in providers/documentation, status, failures, and approvals.
+The Orchestrator tracks state and results without depending on chat history. `Execution != Agent`; Evidence is also neither raw chat nor automatic proof of correctness.
 
 ## Business Context
-Project pode manter glossary, domain language, acronyms, conventions, business rules, product constraints e architectural conventions como contexto durável.
-A ADR-0004 e a Specification 002 já fecharam parte relevante desse boundary: Business Context pode fazer parte do Portable Project Manifest e permanecer separado do estado local. O schema concreto da v1 continua sujeito ao Plan/reconciliation atual; ownership agregado e sincronização colaborativa ampla permanecem abertos.
-Documentos e contexto portátil podem ser adicionados incrementalmente por update explícito do mesmo Project, preservando `project.id`. Um backing Git opcional poderá distribuir/sincronizar esses artifacts, mas não substitui Repository associations nem authority rules.
+Project can maintain a glossary, domain language, acronyms, conventions, business rules, product constraints, and architectural conventions as durable context.
+ADR-0004 and Specification 002 have already settled a relevant part of this boundary: Business Context can be part of the Portable Project Manifest and remain separate from local state. The concrete v1 schema remains subject to the current Plan/reconciliation; aggregate ownership and broad collaborative synchronization remain open.
+Documents and portable context can be added incrementally through an explicit update of the same Project, preserving `project.id`. Optional Git backing may distribute/synchronize those artifacts, but it does not replace Repository associations or authority rules.

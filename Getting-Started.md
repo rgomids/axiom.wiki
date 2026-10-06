@@ -1,11 +1,11 @@
-# Primeiro Project e workflow
+# First Project and workflow
 
-1. Siga [Instalação](Installation), configure PATH e verifique versão/help.
-2. Execute `axiom first-run` para preparar skills dos Runtimes disponíveis.
-3. Configure Project explicitamente; informe Repositories, working copies e Provider. Revise preview antes de confirmar efeitos.
-4. Crie Work Item a partir da intenção. Operações GitHub exigem GitHub CLI autenticada e configuração do Provider.
-5. Inicie workflow com seletores conhecidos; acompanhe status e Evidence. Confirmação de uma etapa não autoriza efeitos posteriores.
+1. Follow [Installation](Installation), configure PATH and check version/help.
+2. Run `axiom first-run` to prepare skills for available Runtimes.
+3. Configure a Project explicitly; provide Repositories, working copies and a Provider. Review the preview before confirming effects.
+4. Create a Work Item from intent. GitHub operations require an authenticated GitHub CLI and Provider configuration.
+5. Start the workflow with known selectors; follow status and Evidence. Confirmation of one stage does not authorize later effects.
 
-No Codex, configuração usa `$axiom-project-configure`; no Claude, `/axiom-project-configure`. Ambas encaminham para mesmos contratos do Lingo.
+In Codex, configuration uses `$axiom-project-configure`; in Claude, `/axiom-project-configure`. Both route to the same Lingo contracts.
 
-[Sequência executável e exemplos atuais](https://github.com/rgomids/axiom#getting-started) · [Flags e referência completa](https://github.com/rgomids/axiom/blob/main/docs/commands.md)
+[Executable sequence and current examples](https://github.com/rgomids/axiom#getting-started) · [Flags and full reference](https://github.com/rgomids/axiom/blob/main/docs/commands.md)

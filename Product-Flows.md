@@ -1,24 +1,24 @@
-# Fluxos de produto
+# Product flows
 
-Intenção inicia mudança; Specification delimita comportamento; decisões e Plan/Tasks organizam execução; validação e revisão produzem Evidence; reconciliação atualiza fontes canônicas.
+Intent initiates a change; a Specification bounds behavior; decisions and Plan/Tasks organize execution; validation and review produce Evidence; reconciliation updates canonical sources.
 
 ```mermaid
 flowchart LR
   I["Intent"] --> S["Specify"] --> C["Clarify"] --> P["Plan"] --> T["Tasks"] --> X["Implement"] --> R["Review"] --> E["Reconcile"]
 ```
 
-Etapas podem retornar para refinamento. Avanço depende dos gates previstos para a mudança.
+Stages may return for refinement. Progress depends on the gates defined for the change.
 
-## Project e Work Item
+## Project and Work Item
 
-Configure Project explicitamente, associe Repositories e contexto, valide proposta e revise efeitos antes de publicar estado. CWD não identifica automaticamente Project. Work Item conecta intenção, artifacts técnicos, execução, PRs e Evidence; projeção externa não substitui estado canônico.
+Configure a Project explicitly, associate Repositories and context, validate the proposal and review effects before publishing state. The CWD does not automatically identify a Project. A Work Item connects intent, technical artifacts, execution, PRs and Evidence; an external projection does not replace canonical state.
 
-## Agentes e execução
+## Agents and execution
 
-Plan orienta capabilities e dependências. Orchestrator coordena execuções limitadas por scope e authority; operador define Runtime e Model Profiles permitidos. Trabalho independente pode ocorrer em paralelo quando isolamento e reconciliação estiverem definidos. Evidence registra fatos; aprovação humana permanece separada.
+The Plan guides capabilities and dependencies. The Orchestrator coordinates Executions bounded by scope and authority; the operator defines permitted Runtimes and Model Profiles. Independent work may run in parallel when isolation and reconciliation are defined. Evidence records facts; human approval remains separate.
 
-Contratos exatos, stages, metadata, gates, summary, provenance e coordenação: [Specification 004](https://github.com/rgomids/axiom/blob/main/docs/specifications/004-mvp-v1-baseline/spec.md) e [Execution Graph ADR](https://github.com/rgomids/axiom/blob/main/docs/decisions/0009-parent-child-execution-graph.md). Disponibilidade e limites: [Specifications e Evidence](https://github.com/rgomids/axiom/blob/main/docs/specifications/README.md).
+Exact contracts, stages, metadata, gates, summaries, provenance and coordination: [Specification 004](https://github.com/rgomids/axiom/blob/main/docs/specifications/004-mvp-v1-baseline/spec.md) and [Execution Graph ADR](https://github.com/rgomids/axiom/blob/main/docs/decisions/0009-parent-child-execution-graph.md). Availability and limitations: [Specifications and Evidence](https://github.com/rgomids/axiom/blob/main/docs/specifications/README.md).
 
-## Aprendizado externo
+## Learning from external sources
 
-Observe → Research → Validate → Decide → Implement natively. Padrões externos exigem problema concreto, evidência e decisão própria; não criam dependência por implicação.
+Observe → Research → Validate → Decide → Implement natively. External patterns require a concrete problem, evidence and an independent decision; they do not create dependencies by implication.

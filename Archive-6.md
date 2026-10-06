@@ -1,9 +1,9 @@
-# 🏗️ Arquitetura Conceitual Inicial
+# 🏗️ Initial Conceptual Architecture
 
 > Historical archive. Source last edited 2026-09-13T00:44:13.296Z. Preserved as historical content; not current product, commands, architecture, implementation or acceptance.
 
-## Direção aceita
-A arquitetura separa Axiom como produto, domínio, políticas e contratos de Lingo como **Control Plane local executável aceito pela ADR-0003**. Integrações, transports, runtimes e modelos permanecem fora do domínio.
+## Accepted direction
+The architecture separates Axiom as the product, domain, policies, and contracts from Lingo as the **local executable Control Plane accepted by ADR-0003**. Integrations, transports, runtimes, and models remain outside the domain.
 ```mermaid
 flowchart TB
     AX["Axiom<br>domain + policies + contracts"] --> LI["Lingo<br>local control plane"]
@@ -16,38 +16,38 @@ flowchart TB
     ADP --> RT["Codex / Claude / Kiro / future"]
 ```
 
-## Relação com Spec-Kit
+## Relationship with Spec-Kit
 ```mermaid
 flowchart TB
     SK["Spec-Kit"] -->|upstream research| R["Axiom Research"]
-    R -->|padrões validados| H["Capabilities Axiom independentes"]
+    R -->|validated patterns| H["Independent Axiom capabilities"]
 ```
-A cadeia arquitetural permanece **Axiom domain → Axiom workflows → Axiom capabilities → ports → providers/adapters**. Spec-Kit não é camada obrigatória dessa cadeia e não substitui o domínio do Axiom.
-Mudanças upstream seguem **Observe → Research → Validate → Decide → Implement natively**. Incorporação não é automática; divergência é permitida. O acompanhamento aproximadamente semanal é direção futura, não componente implementado.
+The architectural chain remains **Axiom domain → Axiom workflows → Axiom capabilities → ports → providers/adapters**. Spec-Kit is not a mandatory layer in this chain and does not replace Axiom's domain.
+Upstream changes follow **Observe → Research → Validate → Decide → Implement natively**. Incorporation is not automatic; divergence is allowed. Approximately weekly monitoring is a future direction, not an implemented component.
 
-## Multi-agent e Execution graph
-Plan → Required Capabilities → Agent Topology → Execution Graph. Agent Planner escolhe roles por capability, risco, dependências, paralelização, custo e complexidade. Orchestrator coordena progresso, dependências, decisões humanas, aderência ao Plan, Evidence e reconciliação. Role não determina modelo; Execution não é Agent.
+## Multi-agent and Execution graph
+Plan → Required Capabilities → Agent Topology → Execution Graph. Agent Planner selects roles based on capability, risk, dependencies, parallelization, cost, and complexity. Orchestrator coordinates progress, dependencies, human decisions, adherence to the Plan, Evidence, and reconciliation. Role does not determine model; Execution is not Agent.
 
-## Project, Providers e portabilidade
-Project é um conceito lógico independente de Repository e pode associar múltiplos Repositories sem exigir proximidade física, submódulos ou provider comum. Não há decisão de aggregate root.
-A ADR-0004 estabelece um **Portable Project Manifest** versionado e compartilhável, separado de machine-local state e secrets. A working copy portátil padrão decidida em revisão humana é `~/.axiom/projects/<slug>/`; o estado local fica separado em `~/.axiom/state/projects/<project-id>/`.
-Identidade e ergonomia permanecem distintas:
-- `id`: UUID v4 canônico e imutável;
-- `slug`: chave humana única na instalação, usada em CLI e na pasta portátil; pode mudar explicitamente sem alterar identidade;
-- `name`: nome de apresentação, mutável e não necessariamente único.
-O Project pode evoluir incrementalmente por update explícito e validado. Um backing Git opcional pode distribuir/sincronizar sua parte portátil, mas esse backing **não é automaticamente um Repository associado ao Project**. Work Item continua distinto de provider record. Provider, Capability, Integration e Transport são conceitos separados; MCP é apenas Transport possível.
+## Project, Providers, and portability
+Project is a logical concept independent of Repository and can associate multiple Repositories without requiring physical proximity, submodules, or a common provider. There is no aggregate root decision.
+ADR-0004 establishes a versioned, shareable **Portable Project Manifest**, separate from machine-local state and secrets. The default portable working copy decided in human review is `~/.axiom/projects/<slug>/`; local state remains separate in `~/.axiom/state/projects/<project-id>/`.
+Identity and ergonomics remain distinct:
+- `id`: canonical, immutable UUID v4;
+- `slug`: human-readable key unique within the installation, used in the CLI and portable folder; it can change explicitly without changing identity;
+- `name`: mutable display name, not necessarily unique.
+The Project can evolve incrementally through explicit, validated updates. Optional Git backing can distribute/synchronize its portable part, but this backing **is not automatically a Repository associated with the Project**. Work Item remains distinct from provider record. Provider, Capability, Integration, and Transport are separate concepts; MCP is only one possible Transport.
 
-## Princípios arquiteturais atuais
-1. Project é diferente de Repository; Axiom é diferente de Lingo.
-2. Role é diferente de Model; Execution é diferente de Agent.
-3. O domínio não depende de provider, runtime ou transport específico.
-4. Skill é entrypoint; workflow central tende a residir no Axiom/Lingo.
-5. Estado operacional e Evidence não existem apenas na conversa.
-6. Configuração portátil não contém secrets nem estado da máquina.
-7. Ferramentas determinísticas têm precedência sobre julgamento probabilístico.
-8. Permissões e autonomia devem ser explícitas.
-9. O sistema deve ser auditável, reversível e multi-repository sem exigir submódulos.
+## Current architectural principles
+1. Project differs from Repository; Axiom differs from Lingo.
+2. Role differs from Model; Execution differs from Agent.
+3. The domain does not depend on a specific provider, runtime, or transport.
+4. Skill is an entrypoint; the central workflow tends to reside in Axiom/Lingo.
+5. Operational state and Evidence do not exist only in the conversation.
+6. Portable configuration contains neither secrets nor machine state.
+7. Deterministic tools take precedence over probabilistic judgment.
+8. Permissions and autonomy must be explicit.
+9. The system must be auditable, reversible, and support multiple repositories without requiring submodules.
 
-## Estado atual
-ADR-0003 e ADR-0004 estão **Accepted** no estado versionado atual. Specification 002 está aprovada e o Plan permanece em revisão humana no PR #4; nenhum Lingo executável, adapter, wizard, model discovery, agent spawning ou integration bootstrap foi implementado.
-As decisões de `projects/<slug>` versus `state/projects/<project-id>`, `id + slug + name`, update incremental e backing Git opcional foram aprovadas por revisão humana em 2026-09-12 e ainda aguardam reconciliation no GitHub antes de Tasks/Implementation.
+## Current state
+ADR-0003 and ADR-0004 are **Accepted** in the current versioned state. Specification 002 is approved and the Plan remains under human review in PR #4; no executable Lingo, adapter, wizard, model discovery, agent spawning, or integration bootstrap has been implemented.
+The decisions on `projects/<slug>` versus `state/projects/<project-id>`, `id + slug + name`, incremental updates, and optional Git backing were approved through human review on 2026-09-12 and still await reconciliation on GitHub before Tasks/Implementation.

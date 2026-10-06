@@ -1,29 +1,29 @@
-# ✅ POC E2E — Aceite e transição para MVP — 20/09/2026
+# ✅ E2E POC — Acceptance and Transition to MVP — 20/09/2026
 
 > Historical archive. Source last edited 2026-09-20T14:21:58.553Z. Preserved as historical content; not current product, commands, architecture, implementation or acceptance.
 
-> **Resultado:** POC E2E aceita pelo mantenedor em 20/09/2026 após validação manual do fluxo completo.
+> **Result:** E2E POC accepted by the maintainer on 20/09/2026 after manual validation of the complete flow.
 
-## O que a POC provou
-- instalação local do Axiom/Lingo;
-- Runtime Codex com skills globais;
-- resolução de Project independente de CWD;
-- vínculo com Work Item GitHub;
-- lifecycle sequencial Specification → Clarification → Plan → Tasks → Implementation → Review → Evidence → Reconciliation → Completion;
-- authority explícita para mutações externas;
-- persistência e retomada do workflow dentro do escopo da POC.
+## What the POC proved
+- local Axiom/Lingo installation;
+- Codex Runtime with global skills;
+- Project resolution independent of CWD;
+- association with a GitHub Work Item;
+- sequential lifecycle Specification → Clarification → Plan → Tasks → Implementation → Review → Evidence → Reconciliation → Completion;
+- explicit authority for external mutations;
+- workflow persistence and resumption within the POC scope.
 
-## Conclusão de produto
-O mecanismo básico funciona e é suficiente como prova de conceito. O MVP não deve simplesmente ampliar a mesma UX; ele precisa **naturalizar a interação** e usar melhor o Runtime como camada de captura de intenção e orientação.
+## Product conclusion
+The basic mechanism works and is sufficient as a proof of concept. The MVP should not simply expand the same UX; it needs to **make interaction natural** and make better use of the Runtime as a layer for capturing intent and providing guidance.
 
-## Aprendizados levados ao MVP
-1. Project setup guiado e explícito, sem inferência automática do CWD.
-2. Work Item creation orientada à intenção, com entrevista e draft estruturado.
-3. Estágio do workflow visível no Provider e transições relevantes documentadas.
-4. Runtime skills com argumentos explícitos quando Project/Repository/Work Item já forem conhecidos.
+## Lessons carried into the MVP
+1. Guided, explicit Project setup, without automatic inference from CWD.
+2. Intent-driven Work Item creation, with an interview and structured draft.
+3. Workflow stage visible in the Provider and relevant transitions documented.
+4. Runtime skills with explicit arguments when Project/Repository/Work Item are already known.
 
-## Limitações aceitas da POC
-Persistência/recovery possui gaps de prova além dos cenários controlados. Esses pontos não invalidaram o aceite da POC, mas precisam ser reavaliados no hardening do MVP conforme o escopo e threat model que forem aprovados.
+## Accepted POC limitations
+Persistence/recovery has gaps in proof beyond the controlled scenarios. These points did not invalidate POC acceptance, but need to be reassessed during MVP hardening according to the scope and threat model that are approved.
 
-## Próxima etapa
-Fazer discovery e especificação detalhada do MVP antes de autorizar implementação. A verdade técnica e o backlog correspondente permanecem no GitHub.
+## Next step
+Conduct discovery and detailed MVP specification before authorizing implementation. Technical truth and the corresponding backlog remain on GitHub.

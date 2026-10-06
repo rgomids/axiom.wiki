@@ -1,5 +1,5 @@
-# Direção de evolução
+# Evolution direction
 
-Axiom evolui por slices limitados, especificados e verificáveis. Ideias e hipóteses não constituem compromisso de implementação, sequência aprovada ou authority.
+Axiom evolves through bounded, specified and verifiable slices. Ideas and hypotheses do not constitute an implementation commitment, an approved sequence or authority.
 
-[Roadmap versionado](https://github.com/rgomids/axiom/blob/main/docs/product/roadmap.md) reúne dependências e direcionamento ligado às Specifications. [Specifications](https://github.com/rgomids/axiom/blob/main/docs/specifications/README.md) mantêm lifecycle; [Issues](https://github.com/rgomids/axiom/issues) mantêm trabalho operacional. Consultar fontes evita reproduzir estados transitórios nesta Wiki.
+The [versioned roadmap](https://github.com/rgomids/axiom/blob/main/docs/product/roadmap.md) brings together dependencies and direction linked to Specifications. [Specifications](https://github.com/rgomids/axiom/blob/main/docs/specifications/README.md) maintain the lifecycle; [Issues](https://github.com/rgomids/axiom/issues) maintain operational work. Consulting these sources avoids reproducing transient state in the Wiki.
